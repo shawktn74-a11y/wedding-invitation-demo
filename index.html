@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف أحمد & مريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#b8912f;--gold2:#d4af37;--cream:#fffaf0;--ink:#4a3b2a}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(160deg,#fdf6e9,#f7ead2);color:var(--ink);min-height:100vh;overflow-x:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-40px;font-size:20px;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(340deg)}}
+/* Envelope cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fffdf6,#f3e3c2);transition:opacity 1s ease,transform 1s ease;padding:24px;text-align:center}
+#cover.open{opacity:0;transform:scale(1.08);pointer-events:none}
+.env{width:min(340px,86vw);aspect-ratio:1.55;background:linear-gradient(145deg,#fffdf7,#f6e7c8);border:2px solid var(--gold2);border-radius:14px;position:relative;box-shadow:0 24px 50px rgba(140,105,30,.28);display:flex;align-items:center;justify-content:center}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.6%,rgba(184,145,47,.35) 50%,transparent 50.4%),linear-gradient(-160deg,transparent 49.6%,rgba(184,145,47,.35) 50%,transparent 50.4%);border-radius:14px}
+.seal{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c96a,#a67c1f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:22px;box-shadow:0 8px 20px rgba(120,85,10,.4);z-index:2;border:3px double rgba(255,255,255,.7)}
+#cover h1{font-family:'Aref Ruqaa',serif;font-size:34px;color:var(--gold);margin:26px 0 6px}
+#cover p{font-family:'Amiri',serif;font-size:19px;color:#7a6440}
+.openBtn{margin-top:26px;background:linear-gradient(135deg,var(--gold2),#9a741f);color:#fff;border:none;padding:14px 44px;font-family:'Cairo';font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;box-shadow:0 10px 24px rgba(150,110,25,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* Main */
+main{max-width:560px;margin:0 auto;padding:36px 18px 60px;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:all 1.1s ease .25s}
+main.show{opacity:1;transform:none}
+.card{background:rgba(255,253,247,.94);border:1.5px solid rgba(212,175,55,.65);outline:6px double rgba(212,175,55,.28);outline-offset:-14px;border-radius:22px;padding:44px 26px;text-align:center;box-shadow:0 20px 45px rgba(140,105,30,.18)}
+.bismillah{font-family:'Amiri',serif;font-size:21px;color:var(--gold);line-height:1.9}
+.flourish{color:var(--gold2);font-size:22px;letter-spacing:8px;margin:14px 0}
+.invite{font-family:'Amiri',serif;font-size:20px;line-height:2;color:#6b5636}
+.names{font-family:'Aref Ruqaa',serif;font-size:52px;color:var(--gold);line-height:1.5;margin:10px 0}
+.amp{font-family:'Amiri',serif;font-size:34px;color:#c39a3a}
+.parents{font-size:15px;color:#8a7350;line-height:2}
+.dateBox{margin:26px auto;background:linear-gradient(135deg,#fdf3da,#f7e8c6);border:1px solid rgba(212,175,55,.6);border-radius:16px;padding:18px}
+.dateBox .day{font-family:'Aref Ruqaa',serif;font-size:28px;color:var(--gold)}
+.dateBox .full{font-size:17px;font-weight:600;margin-top:4px}
+.venue{font-family:'Amiri',serif;font-size:21px;line-height:1.9}
+.count{display:flex;gap:10px;justify-content:center;margin:26px 0 6px}
+.count div{background:#fff;border:1.5px solid var(--gold2);border-radius:14px;min-width:68px;padding:12px 6px;box-shadow:0 6px 14px rgba(150,110,25,.15)}
+.count b{display:block;font-size:27px;color:var(--gold);font-family:'Amiri',serif}
+.count span{font-size:13px;color:#8a7350}
+.btn{display:block;margin:14px auto 0;max-width:340px;padding:15px;border-radius:50px;text-decoration:none;font-weight:700;font-size:17px}
+.btnMap{background:#fff;color:var(--gold);border:2px solid var(--gold2)}
+.btnWa{background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;box-shadow:0 10px 22px rgba(18,140,75,.35)}
+.note{margin-top:24px;font-family:'Amiri',serif;font-size:18px;color:#7a6440;line-height:1.9}
+.music{position:fixed;bottom:18px;left:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold2);background:#fffdf7;font-size:22px;cursor:pointer;box-shadow:0 8px 18px rgba(140,105,30,.3)}
+footer{text-align:center;margin-top:22px;font-size:13px;color:#a68c5c}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<div id="cover">
+  <div class="env"><div class="seal"><span>أ</span><span style="font-size:15px">&</span><span>م</span></div></div>
+  <h1>دعوة زفاف</h1>
+  <p>يسعدنا دعوتكم لمشاركتنا فرحتنا</p>
+  <button class="openBtn" onclick="openInvite()">افتح الدعوة 💌</button>
+</div>
+
+<main id="main">
+  <div class="card">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</div>
+    <div class="flourish">❀ ❀ ❀</div>
+    <p class="invite">يتشرف كلٌّ من</p>
+    <p class="parents">الحاج / محمد أحمد &nbsp;•&nbsp; الحاج / علي محمود</p>
+    <p class="invite">بدعوتكم لحضور حفل زفاف نجليهما</p>
+    <div class="names">أحمد<br><span class="amp">&</span><br>مريم</div>
+    <div class="flourish">❀ ❀ ❀</div>
+
+    <div class="dateBox">
+      <div class="day">يوم الجمعة</div>
+      <div class="full" id="dateText">١٢ يونيو ٢٠٢٦ — الساعة ٨ مساءً</div>
+    </div>
+
+    <p class="venue">قاعة ليلة العمر للاحتفالات<br>طما — سوهاج</p>
+
+    <div class="count">
+      <div><b id="d">0</b><span>يوم</span></div>
+      <div><b id="h">0</b><span>ساعة</span></div>
+      <div><b id="m">0</b><span>دقيقة</span></div>
+      <div><b id="s">0</b><span>ثانية</span></div>
+    </div>
+    <p style="font-size:14px;color:#8a7350">متبقي على ليلة العمر</p>
+
+    <a class="btn btnMap" href="https://maps.google.com/?q=Tama+Sohag+Egypt" target="_blank" rel="noopener">📍 موقع القاعة على الخريطة</a>
+    <a class="btn btnWa" href="https://wa.me/201145937771?text=%D9%85%D8%A8%D8%B1%D9%88%D9%83!%20%D8%A3%D8%A4%D9%83%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%88%D9%85%D8%B1%D9%8A%D9%85" target="_blank" rel="noopener">💬 تأكيد الحضور واتساب</a>
+
+    <p class="note">حضوركم يسعدنا ويشرفنا،<br>وبوجودكم تكتمل فرحتنا 🌹</p>
+  </div>
+  <footer>دعوة إلكترونية — نموذج تجريبي قابل للتخصيص بالاسم والتاريخ والقاعة</footer>
+</main>
+
+<button class="music" id="musicBtn" title="موسيقى" onclick="toggleMusic()">🎵</button>
+
+<script>
+// ===== إعدادات قابلة للتعديل =====
+const WEDDING_DATE = new Date('2026-06-12T20:00:00+02:00');
+// ================================
+function openInvite(){
+  document.getElementById('cover').classList.add('open');
+  document.getElementById('main').classList.add('show');
+  window.scrollTo(0,0);
+}
+function tick(){
+  let diff = WEDDING_DATE - new Date();
+  if(diff < 0) diff = 0;
+  const d=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24, m=Math.floor(diff/6e4)%60, s=Math.floor(diff/1e3)%60;
+  dEl.textContent=d; hEl.textContent=h; mEl.textContent=m; sEl.textContent=s;
+}
+const dEl=document.getElementById('d'),hEl=document.getElementById('h'),mEl=document.getElementById('m'),sEl=document.getElementById('s');
+tick(); setInterval(tick,1000);
+// petals
+const box=document.getElementById('petals');
+for(let i=0;i<22;i++){
+  const p=document.createElement('div'); p.className='petal'; p.textContent=['🌸','🌹','✿'][i%3];
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(7+Math.random()*8)+'s';
+  p.style.animationDelay=(-Math.random()*10)+'s';
+  p.style.fontSize=(14+Math.random()*14)+'px';
+  box.appendChild(p);
+}
+// gentle generated tone melody (no copyrighted music)
+let ctx=null, playing=false, timer=null;
+const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+let idx=0;
+function tone(f){
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.type='sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.9);
+  o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1);
+}
+function toggleMusic(){
+  if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+  playing=!playing;
+  document.getElementById('musicBtn').textContent=playing?'🔇':'🎵';
+  if(playing){ tone(notes[idx++%notes.length]); timer=setInterval(()=>tone(notes[idx++%notes.length]),950); }
+  else clearInterval(timer);
+}
+</script>
+</body>
+</html>
